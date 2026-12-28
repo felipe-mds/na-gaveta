@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<title>Na Gaveta</title>
+<meta name="claude:search" content="Jogo 3D de cobrança de falta em português. O jogador anda com o cobrador em volta da bola, escolhe entre chapa, peito e trivela, usa o pé bom ou o ruim, mira e solta a força no tempo certo da corrida, vencendo barreira, vento e goleiro em temporadas sem fim contra os 20 clubes do Brasileirão Série A 2026, com escolha de time antes da partida, troca de batedor, copa em mata-mata contra a máquina cobrando e defendendo, treino livre, conquistas, com replay, pontos e estrelas. Também tem duelo no mesmo aparelho, um arquivo para jogar com amigos sem conta e salas ao vivo em que um amigo controla goleiro e barreira. Dá para personalizar uniforme, escudo e jogador. Parecido com jogos de free kick e pênaltis.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,800&family=Barlow:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head><body>
+<canvas id="cv" aria-label="Campo de jogo"></canvas><div id="vig"></div>
+
+<main id="menu" class="scr side">
+  <div class="panel">
+    <h1>Na Gaveta</h1>
+    <p id="menuInfo">Cobre a falta, faça a curva, passe da barreira.</p>
+    <button id="bCpu" class="go">Temporadas</button>
+    <button id="bCopa">Copa</button>
+    <button id="bOn">Sala com amigos</button>
+    <button id="bWifi">Jogar sem conta</button>
+    <button id="bLocal">Duelo neste aparelho</button>
+    <button id="bTre">Treino livre</button>
+    <div class="row"><button id="bTeam" class="lite">Editar times</button><button id="bConq" class="lite">Conquistas</button></div>
+    <div class="row"><claude-share></claude-share><button id="bSnd" class="lite">Som ligado</button></div>
+  </div>
+</main>
+
+<section id="levels" class="scr full" hidden><div class="wrap">
+  <header class="top"><button class="back">Voltar</button><h2>Temporadas</h2><b id="lvTotal"></b></header>
+  <div class="temps"><button id="lvTime"></button><div id="lvTemps" class="chips"></div><p id="lvInfo"></p></div>
+  <div id="lvList"></div>
+</div></section>
+
+<section id="pick" class="scr side" hidden><div class="panel tall">
+  <header class="top"><button class="back">Voltar</button><h2 id="pkT"></h2><span id="pkCrest"></span></header>
+  <div id="pkClubes" class="chips clubes"></div>
+  <fieldset><legend>Quem cobra</legend><div id="pkJogs" class="chips"></div></fieldset>
+  <footer id="pkF"><button id="pkRand">Sortear</button><button id="pkGo" class="go"></button></footer>
+</div></section>
+
+<section id="copa" class="scr full" hidden><div class="wrap">
+  <header class="top"><button class="back">Voltar</button><h2>Copa</h2><b id="cpTit"></b></header>
+  <div class="temps"><p id="cpMsg"></p><div class="row"><button id="cpGo" class="go"></button><button id="cpNova" class="lite">Recomeçar com outro time</button></div></div>
+  <div id="cpList"></div>
+</div></section>
+
+<section id="conq" class="scr full" hidden><div class="wrap">
+  <header class="top"><button class="back">Voltar</button><h2>Conquistas</h2><b id="cqN"></b></header>
+  <div id="cqList"></div>
+</div></section>
+
+<section id="team" class="scr side" hidden><div class="panel tall">
+  <header class="top"><button class="back">Voltar</button><h2>Editar times</h2><span id="crestPrev"></span></header>
+  <fieldset><legend>Clube</legend><div id="tClube" class="chips clubes"></div></fieldset>
+  <fieldset><legend>Quem cobra</legend><div id="tJogs" class="chips"></div></fieldset>
+  <div class="form">
+    <label class="w2">Nome do time<input id="tNome" maxlength="18" autocomplete="off"></label>
+    <label>Sigla<input id="tSigla" maxlength="3" autocomplete="off"></label>
+    <label class="w2">Cobrador<input id="tJog" maxlength="16" autocomplete="off"></label>
+    <label>Número<input id="tNum" type="number" min="1" max="99" inputmode="numeric"></label>
+  </div>
+  <fieldset><legend>Camisa</legend><div id="tCam" class="chips"></div></fieldset>
+  <fieldset><legend>Escudo</legend><div id="tEsc" class="chips"></div></fieldset>
+  <fieldset><legend>Cores</legend><div id="tCores" class="cores"></div></fieldset>
+  <fieldset><legend>Pé bom</legend><div id="tPe" class="chips"></div></fieldset>
+  <fieldset><legend>Especialidade do batedor</legend><div id="tTp" class="chips"></div></fieldset>
+  <fieldset><legend>Pele</legend><div id="tPele" class="chips"></div></fieldset>
+  <fieldset><legend>Cabelo</legend><div id="tCab" class="chips"></div></fieldset>
+  <button id="tRand">Sortear uniforme</button>
+  <p class="note">Jogo de fã, sem vínculo com os clubes ou atletas. Os escudos são desenhos próprios, inspirados nas cores de cada time.</p>
+</div></section>
+
+<section id="online" class="scr side" hidden><div class="panel tall">
+  <header class="top"><button class="back">Voltar</button><h2>Sala com amigos</h2><span></span></header>
+  <p id="onMsg" role="status">Conectando…</p>
+  <div id="onBody" hidden>
+    <button id="onNew" class="go">Criar sala</button>
+    <div class="code"><label>Código da sala<input id="onCode" maxlength="4" autocomplete="off" autocapitalize="characters" placeholder="ABCD"></label><button id="onJoin">Entrar</button></div>
+    <div id="onAb"><h3>Salas abertas agora</h3><div id="onList"></div></div>
+  </div>
+  <div id="onConta"><p class="note">Nesta versão, só entra na sala quem o dono do jogo convidou por e-mail em Compartilhar. Abrir pelo link público não basta, mesmo com conta do Claude.</p>
+  <claude-share></claude-share></div>
+  <p class="note" id="onLivre" hidden>Não precisa de conta. Cada um pode estar na sua casa. Quem criou a sala precisa ficar com o jogo aberto.</p>
+</div></section>
+
+<section id="wifi" class="scr side" hidden><div class="panel tall">
+  <header class="top"><button class="back" id="wfBack">Voltar</button><h2 id="wfT">Mesmo Wi-Fi</h2><span></span></header>
+  <p id="wfMsg" role="status" hidden></p>
+  <div id="wfGet" class="wf" hidden>
+    <p>Baixe o jogo num arquivo. Com ele, ninguém precisa de conta para jogar junto, cada um na sua casa ou no mesmo Wi-Fi.</p>
+    <button id="wfSave" class="go">Baixar o jogo</button>
+    <ol><li>Baixe o arquivo e mande para os amigos, pelo WhatsApp por exemplo.</li><li>Cada um abre o arquivo no Chrome.</li><li>Um toca em <b>Sala com amigos</b>, cria a sala e passa o código.</li></ol>
+    <p class="note">Funciona em Android e computador. O iPhone não abre jogos em arquivo.</p>
+  </div>
+  <div id="wfApp" class="wf" hidden>
+    <button id="wfNew" class="go">Criar sala</button>
+    <label>Recebeu um convite? Cole a mensagem aqui<textarea id="wfIn" rows="3" autocomplete="off" autocapitalize="off" spellcheck="false"></textarea></label>
+    <p class="note">Todos precisam estar no mesmo Wi-Fi. A partida passa direto de um aparelho para o outro.</p>
+  </div>
+  <div id="wfAns" class="wf" hidden>
+    <p>Mande esta resposta para quem convidou. Quando a pessoa colar, você entra na sala.</p>
+    <div class="row"><a id="wfAnsZap" class="bt go" target="_blank" rel="noopener">Mandar no WhatsApp</a><button id="wfAnsCopy">Copiar resposta</button></div>
+    <p id="wfWait" role="status">Esperando quem convidou…</p>
+  </div>
+</div></section>
+
+<section id="room" class="scr side" hidden><div class="panel tall">
+  <header class="top"><button class="back" id="rmLeave">Sair</button><h2>Sala <span id="rmCode"></span></h2><button id="rmCopy" class="lite">Copiar código</button></header>
+  <p id="rmMsg" role="status"></p>
+  <a id="rmLink" class="bt" target="_blank" rel="noopener" hidden>Chamar no WhatsApp</a>
+  <div id="rmList"></div>
+  <div id="rmHost"><fieldset><legend>Cobranças por jogador</legend><div id="rmRounds" class="chips"></div></fieldset><button id="rmGo" class="go">Começar partida</button></div>
+  <div id="rmWifi" class="wf" hidden><h3>Chamar um amigo</h3>
+    <div class="row"><a id="rmZap" class="bt" target="_blank" rel="noopener">Convite no WhatsApp</a><button id="rmInv">Copiar convite</button></div>
+    <label>Cole aqui a resposta que ele mandar<textarea id="rmAns" rows="2" autocomplete="off" autocapitalize="off" spellcheck="false"></textarea></label>
+    <p id="rmWmsg" role="status">Cada convite serve para uma pessoa.</p></div>
+  <button id="rmTime">Trocar de time</button>
+</div></section>
+
+<section id="hud" hidden>
+  <div id="bug"><button id="hQuit" aria-label="Sair da partida">×</button><span id="hCrest"></span><div><b id="hA"></b><small id="hB"></small></div><b id="hScore"></b></div>
+  <div id="info"><span id="hDist"></span><span id="hWind" hidden><i id="hArrow"></i><em id="hWindT"></em></span></div>
+  <button id="tre" hidden>Ajustar</button>
+  <div id="board" hidden></div>
+  <div id="hint" role="status"></div>
+  <button id="skip" hidden>Pular replay</button>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <div id="shoot" hidden>
+    <div id="left">
+      <button id="bat" aria-expanded="false" aria-controls="batP"><b id="batN"></b><small><span id="batT"></span> · Trocar</small></button>
+      <div id="pose" role="status"><svg viewBox="-34 -34 68 68" aria-hidden="true"><path id="poCurve" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/><circle id="poEnd" r="7" fill="#f04e23"/></svg><div><b id="poF"></b><span id="poT"></span></div></div>
+      <div id="tec" role="group" aria-label="Tipo de batida"></div>
+      <div id="joy" role="application" aria-label="Direcional para andar com o cobrador"><i></i></div>
+    </div>
+    <button id="kick" aria-label="Segure para carregar a força e solte para chutar"><svg viewBox="-100 -100 200 200" aria-hidden="true"><circle r="96" fill="#0c2a33"/><path id="gBase" class="arc"/><path id="gGood" class="arc"/><path id="gPerf" class="arc"/><circle r="55" fill="#f04e23" id="gBtn"/><g id="gNeedle"><path d="M0-94-9-58H9Z" fill="#fff" stroke="#0c2a33" stroke-width="3"/></g></svg><b>Chutar</b></button>
+    <div id="grade" aria-live="polite"></div>
+  </div>
+  <div id="batP" hidden role="dialog" aria-label="Trocar batedor"><header><h3>Quem bate?</h3><button id="batX" aria-label="Fechar">×</button></header><div id="batL"></div></div>
+  <div id="treP" hidden role="dialog" aria-label="Ajustar treino"><h3>Ajustar treino</h3><div id="treL"></div><button id="treOk" class="go">Aplicar</button></div>
+  <div id="defend" hidden>
+    <div id="dSet"><div class="step"><button id="dMinus" aria-label="Menos jogadores na barreira">−</button><span id="dMen"></span><button id="dPlus" aria-label="Mais jogadores na barreira">+</button></div>
+      <button id="dJac" aria-pressed="false">Jacaré</button><button id="dOk" class="go">Pronto</button></div>
+    <div id="dPlay" hidden><div id="dJoy" role="application" aria-label="Direcional do goleiro: anda e aponta o salto"><i></i></div>
+      <div id="dBtns"><button id="dJump">Pular barreira</button><button id="dDive" class="go">Pular</button></div></div>
+  </div>
+</section>
+
+<div id="conqA" role="status"><small>Conquista</small><b id="conqT"></b></div>
+<section id="end" class="scr mid" hidden><div class="panel"><h2 id="eT"></h2><div id="eStars"></div><div id="eBody"></div><div id="eBtns"></div></div></section>
+
+<script src="three.min.js"></script><script src="clubes.js"></script>
+<script src="core.js"></script><script src="scene.js"></script><script src="wifi.js"></script><script src="net.js"></script><script src="game.js"></script>
+</body></html>
